@@ -1,0 +1,51 @@
+# The ladder of secure state.
+#
+# Stages describe a progression from "nothing in place" to "protecting the
+# people around you". They are bands, not a score. An unpopulated stage is
+# an honest gap in the map, not a failure by the person walking it.
+schema_version: 0.1.0
+
+stages:
+  - number: 1
+    name: Foundations
+    goal: >-
+      The basics that protect every other thing you do: somewhere safe to keep
+      passwords, software that patches itself, and a locked screen.
+    you_know_you_are_here_when: >-
+      You have a password manager you actually use, and your devices update
+      themselves without you thinking about it.
+
+  - number: 2
+    name: Your keys
+    goal: >-
+      Protect the email account that everything else recovers through, and make
+      sure you can still get in if you lose your phone.
+    you_know_you_are_here_when: >-
+      Your main email needs more than a password to open, and your recovery
+      codes are somewhere you can actually find them.
+
+  - number: 3
+    name: Your accounts
+    goal: >-
+      Extend the same protection outward from your email to the accounts that
+      would hurt most to lose: money, identity, and the ones you reuse.
+    you_know_you_are_here_when: >-
+      Your most valuable accounts each have a unique password and a second
+      factor, and you know which ones still do not.
+
+  - number: 4
+    name: Your data
+    goal: >-
+      Make loss survivable. Backups you have restored from, encryption on
+      devices that leave the house, and a way back into your own life.
+    you_know_you_are_here_when: >-
+      You have restored one file from a backup on purpose, rather than assuming
+      the backup works.
+
+  - number: 5
+    name: Your household
+    goal: >-
+      Extend what you have done to the people who share your network, your
+      devices, and your risk.
+    you_know_you_are_here_when: >-
+      Someone else in your household has done stage 1, with your help.

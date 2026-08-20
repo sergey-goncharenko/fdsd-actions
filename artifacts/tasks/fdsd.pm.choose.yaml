@@ -1,0 +1,63 @@
+id: fdsd.pm.choose
+version: 0.1.0
+stage: { number: 1, name: Foundations }
+title: Pick a password manager
+why: |
+  You cannot store anything safely until you have chosen where it goes. This
+  action is only the decision, so it stays small and reversible.
+risk_reduced: [password-reuse]
+effort:
+  attention_minutes: 5
+  difficulty: easy
+scope:
+  platforms: [windows, macos, ios, android, web]
+
+priority:
+  score: 96
+  rationale: >-
+    Nearly every later action stores something. Deciding once removes a
+    recurring blocker.
+
+assessment:
+  - description: A password manager has been chosen
+    method: manual_confirm
+    prompt: Have you decided which password manager you intend to use?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 365
+
+steps:
+  - text: >-
+      Pick one reputable password manager that runs on every device you use.
+      Any mainstream one beats reusing passwords, so do not research for hours.
+  - text: >-
+      Write the name down somewhere. You are not installing anything yet.
+
+verify:
+  - description: A specific product has been chosen
+    method: manual_confirm
+    prompt: Can you name the password manager you have chosen?
+
+rollback:
+  - text: Changing your mind later costs nothing at this point.
+
+common_failures:
+  - symptom: Comparison paralysis between several good options.
+    fix: >-
+      Pick the one your devices support best and move on. Switching later is
+      possible and far cheaper than continuing to reuse passwords.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

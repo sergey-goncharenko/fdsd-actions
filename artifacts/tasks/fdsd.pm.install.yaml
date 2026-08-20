@@ -1,0 +1,68 @@
+id: fdsd.pm.install
+version: 0.1.0
+stage: { number: 1, name: Foundations }
+title: Install the password manager on your main device
+why: |
+  Installing it where you actually work is what makes the manager usable. Other
+  devices can wait; this action covers only the device you use most.
+risk_reduced: [password-reuse]
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.pm.choose
+scope:
+  platforms: [windows, macos, ios, android, web]
+
+priority:
+  score: 95
+  rationale: >-
+    An installed manager is the precondition for storing recovery codes and
+    unique passwords later.
+
+assessment:
+  - description: The password manager is installed on the main device
+    method: manual_confirm
+    prompt: Is the password manager installed on the device you use most often?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 365
+
+steps:
+  - text: Install the app or browser extension from the vendor's official site or your app store.
+  - text: >-
+      Create your account and set a strong master password you can remember.
+      Do not store the master password inside the manager itself.
+
+verify:
+  - description: The manager opens and unlocks
+    method: manual_confirm
+    prompt: Can you open the password manager and unlock it right now?
+
+rollback:
+  - text: >-
+      Uninstalling removes the app but not your existing accounts. Nothing you
+      already use online is affected at this point.
+
+common_failures:
+  - symptom: Search results show a lookalike app or paid clone.
+    fix: Install from the vendor's official website or your platform's app store.
+  - symptom: The master password was chosen quickly and is already forgotten.
+    fix: >-
+      Reset now while the manager is still empty. This is by far the cheapest
+      moment to fix it.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

@@ -1,0 +1,42 @@
+# Example volunteer coverage. Illustrative only; no real people.
+# A volunteer declares which nodes of the map they can help with, and how.
+# Coverage is per node, never "I will fix your computer".
+schema_version: 0.1.0
+volunteer: sam-r
+display_name: Sam R.
+contact_via: community-forum        # never a direct phone number in the file
+relationship_scope: known_only      # known_only | community | open
+languages: [en]
+availability: "Weekday evenings, UK time"
+
+covers:
+  - node: fdsd.pm.choose
+    confidence: high
+    how: [async_message, call]
+  - node: fdsd.pm.install
+    confidence: high
+    how: [async_message, call, in_person]
+  - node: fdsd.pm.first-login
+    confidence: high
+    how: [call, in_person]
+  - node: fdsd.email.identify-primary
+    confidence: high
+    how: [async_message, call]
+  - node: fdsd.email.2fa-enable
+    confidence: medium
+    how: [call, in_person]
+    note: >-
+      Comfortable with Gmail and Outlook. Has not done this on iCloud.
+  - node: fdsd.email.recovery-codes
+    confidence: medium
+    how: [call, in_person]
+
+declines:
+  - node: fdsd.email.2fa-strong-factor
+    reason: Has never set up a hardware security key and does not want to guess.
+
+commitments:
+  - I will never ask for your password or a code sent to you.
+  - I will never ask for remote access to your device.
+  - I will tell you when I do not know something.
+  - You can stop at any point without explaining why.

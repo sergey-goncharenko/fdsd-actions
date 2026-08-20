@@ -1,0 +1,76 @@
+id: fdsd.email.recovery-codes
+version: 0.1.0
+stage: { number: 2, name: Your keys }
+title: Save your recovery codes where you can find them
+why: |
+  Recovery codes are how you get back in if you lose your phone. Without them,
+  two-factor authentication can lock you out of your own master key.
+risk_reduced:
+  - self-lockout
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.email.2fa-enable
+  - fdsd.pm.first-login
+scope:
+  platforms: [web]
+
+priority:
+  score: 93
+  rationale: >-
+    This is the action that makes the previous one safe. Skipping it converts a
+    security win into a lockout risk.
+
+assessment:
+  - description: Recovery codes for the primary email are stored and findable
+    method: manual_confirm
+    prompt: >-
+      Can you find the recovery codes for that email account in your password
+      manager right now?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: confident
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: >-
+      On the same security page, find backup or recovery codes. They are often
+      hidden under backup methods once two-factor is already on.
+  - text: >-
+      Save them in your password manager as a note attached to that account.
+      A printed copy in a safe place is a good second copy.
+
+verify:
+  - description: The codes can be retrieved from the password manager
+    method: manual_confirm
+    prompt: >-
+      Without looking at the provider's website, can you open your password
+      manager and read those recovery codes?
+
+rollback:
+  - text: >-
+      Codes can be regenerated at any time. Regenerating invalidates the old
+      set, so replace your saved copy when you do.
+
+common_failures:
+  - symptom: No recovery codes are offered anywhere.
+    fix: >-
+      Some providers only expose them after two-factor is on, under backup
+      methods. If genuinely absent, register a second method instead.
+  - symptom: Codes were shown once and the page was closed.
+    fix: Regenerate them. Seeing them once and losing them protects nothing.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

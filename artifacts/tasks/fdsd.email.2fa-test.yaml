@@ -1,0 +1,70 @@
+id: fdsd.email.2fa-test
+version: 0.1.0
+stage: { number: 2, name: Your keys }
+title: Prove the second factor actually fires
+why: |
+  Settings pages sometimes say a protection is on when it is not yet active.
+  Signing in once is the only way to know your account is really protected.
+risk_reduced:
+  - false-sense-of-security
+effort:
+  attention_minutes: 4
+  difficulty: easy
+prerequisites:
+  - fdsd.email.2fa-enable
+  - fdsd.email.recovery-codes
+scope:
+  platforms: [web]
+
+priority:
+  score: 84
+  rationale: >-
+    Converts a claim into evidence. It is also what makes you confident enough
+    to walk someone else through the same steps.
+
+assessment:
+  - description: A fresh sign-in has prompted for the second factor
+    method: manual_confirm
+    prompt: >-
+      The last time you signed in fresh, were you asked for your second factor?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: >-
+      Sign out of that email account, or open a private browsing window.
+  - text: >-
+      Sign back in and confirm you are asked for the second factor as well as
+      your password.
+
+verify:
+  - description: The second-factor prompt appeared on a fresh sign-in
+    method: manual_confirm
+    prompt: Were you asked for the second factor when you signed back in?
+
+rollback:
+  - text: >-
+      If you cannot get back in, use a saved recovery code. This is exactly the
+      situation those codes exist for.
+
+common_failures:
+  - symptom: No prompt appeared because the device is remembered.
+    fix: >-
+      Use a private window or another device. A remembered device is expected
+      behaviour, not a failure.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

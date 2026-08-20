@@ -1,0 +1,77 @@
+id: fdsd.email.2fa-enable
+version: 0.1.0
+stage: { number: 2, name: Your keys }
+title: Turn on two-factor authentication for that email
+why: |
+  Two-factor authentication means a stolen password alone is no longer enough
+  to take over the account that everything else recovers through.
+risk_reduced:
+  - account-takeover
+  - credential-stuffing
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.email.identify-primary
+scope:
+  platforms: [web]
+  providers: [gmail, outlook, proton, icloud]
+
+priority:
+  score: 95
+  rationale: >-
+    The single highest-value account action. Everything downstream depends on
+    this account staying yours.
+
+assessment:
+  - description: Two-factor authentication is enabled on the primary email
+    method: manual_confirm
+    prompt: >-
+      On that account's security page, does it say two-step verification is ON?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: confident
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: Open the security settings page for that email account.
+    automation:
+      kind: open_url
+      value: https://myaccount.google.com/security
+      destructive: false
+      applies_to: { provider: gmail }
+  - text: >-
+      Find two-factor or two-step verification and turn it on. Accept whatever
+      method it offers first; you will strengthen it in the next action.
+
+verify:
+  - description: The provider reports two-step verification as on
+    method: manual_confirm
+    prompt: Does the security page now say two-step verification is ON?
+
+rollback:
+  - text: >-
+      Do not turn it back off if a prompt feels inconvenient. Add a second
+      method instead, in the following actions.
+
+common_failures:
+  - symptom: The option cannot be found under security settings.
+    fix: >-
+      Providers move it. Search the provider's help for "two-step
+      verification" plus your provider name.
+  - symptom: The account is a work or school account.
+    fix: Two-factor may be enforced or blocked centrally. Ask whoever runs it.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

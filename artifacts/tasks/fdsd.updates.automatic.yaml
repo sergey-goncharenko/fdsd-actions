@@ -1,0 +1,112 @@
+id: fdsd.updates.automatic
+version: 0.1.0
+stage: { number: 1, name: Foundations }
+title: Turn on automatic security updates
+why: |
+  Most successful attacks use flaws that were fixed long ago. Automatic updates
+  close that window permanently, without you having to remember anything.
+risk_reduced:
+  - known-vulnerability-exploitation
+  - drive-by-malware
+effort:
+  attention_minutes: 5
+  difficulty: easy
+scope:
+  platforms: [windows, macos]
+
+priority:
+  score: 92
+  rationale: >-
+    This is the rare action that removes future work rather than adding it. It
+    also has no prerequisites, so it is always available.
+
+assessment:
+  - description: Windows is set to install updates automatically
+    method: script
+    applies_to: { platform: windows }
+    check: >-
+      (New-Object -ComObject Microsoft.Update.AutoUpdate).Settings.NotificationLevel
+    result: { integer: 4 }
+    requires_admin: false
+    safe_to_autorun: true
+  - description: The Windows Update service is not disabled
+    method: script
+    applies_to: { platform: windows }
+    check: (Get-Service -Name wuauserv).StartType
+    result: { not_string: "Disabled" }
+    requires_admin: false
+    safe_to_autorun: true
+  - description: macOS checks, downloads, and installs updates automatically
+    method: script
+    applies_to: { platform: macos }
+    check: >-
+      for key in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdates CriticalUpdateInstall ConfigDataInstall; do value=$(/usr/bin/osascript -l JavaScript -e "$.NSUserDefaults.alloc.initWithSuiteName('com.apple.SoftwareUpdate').objectForKey('$key').js"); if [[ "$value" != "true" ]]; then echo 0; exit 0; fi; done; echo 1
+    result: { integer: 1 }
+    requires_admin: false
+    safe_to_autorun: true
+
+execution:
+  modes: [manual, guided_ai, automated]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 30
+
+steps:
+  - text: Open your system update settings.
+    applies_to: { platform: windows }
+    automation:
+      kind: powershell
+      value: Start-Process ms-settings:windowsupdate
+      destructive: false
+      requires_admin: false
+      applies_to: { platform: windows }
+  - text: Open System Settings, then General, then Software Update.
+    applies_to: { platform: macos }
+  - text: >-
+      Turn on automatic updates, including updates for other products or apps
+      if that option is offered.
+
+verify:
+  - description: Windows is set to install updates automatically
+    method: script
+    applies_to: { platform: windows }
+    check: >-
+      (New-Object -ComObject Microsoft.Update.AutoUpdate).Settings.NotificationLevel
+    result: { integer: 4 }
+    requires_admin: false
+    safe_to_autorun: true
+  - description: macOS checks, downloads, and installs updates automatically
+    method: script
+    applies_to: { platform: macos }
+    check: >-
+      for key in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdates CriticalUpdateInstall ConfigDataInstall; do value=$(/usr/bin/osascript -l JavaScript -e "$.NSUserDefaults.alloc.initWithSuiteName('com.apple.SoftwareUpdate').objectForKey('$key').js"); if [[ "$value" != "true" ]]; then echo 0; exit 0; fi; done; echo 1
+    result: { integer: 1 }
+    requires_admin: false
+    safe_to_autorun: true
+
+rollback:
+  - text: >-
+      If one update causes a problem, pause updates for a few days rather than
+      turning the feature off.
+
+common_failures:
+  - symptom: The settings are greyed out and say they are managed.
+    fix: The device is managed by an employer or school. Raise it with them.
+  - symptom: The operating system version is no longer supported.
+    fix: >-
+      Automatic updates cannot help an end-of-life system. This becomes an
+      upgrade or replace-the-device decision instead.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: >-
+    Firewalls Don't Stop Dragons (campaign context); macOS checks adapted from
+    NIST macOS Security Compliance Project (CC BY 4.0)
+  url: https://fdsd500.com/
+license: TBD

@@ -1,0 +1,81 @@
+id: fdsd.email.2fa-strong-factor
+version: 0.1.0
+stage: { number: 2, name: Your keys }
+title: Replace SMS codes with an app or security key
+why: |
+  Text-message codes can be stolen by someone who takes over your phone number.
+  An authenticator app or hardware key removes that whole class of attack.
+risk_reduced:
+  - sim-swap
+  - account-takeover
+effort:
+  attention_minutes: 5
+  difficulty: moderate
+prerequisites:
+  - fdsd.email.2fa-enable
+branch_when:
+  question: Is text message the only second factor on that account?
+  applies_if: "yes"
+scope:
+  platforms: [web]
+
+priority:
+  score: 86
+  rationale: >-
+    Only appears if you are on SMS only. It upgrades protection you already
+    have rather than adding something new.
+
+assessment:
+  - description: A non-SMS second factor is registered
+    method: manual_confirm
+    prompt: >-
+      Is at least one of your second factors an authenticator app or a security
+      key, rather than a text message?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: confident
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: >-
+      On the account's security page, add an authenticator app or a security
+      key as a second method.
+  - text: >-
+      Keep text messages enabled as a fallback until the new method is proven
+      to work. Remove SMS only afterwards, if you want to.
+
+verify:
+  - description: A non-SMS factor is registered and works
+    method: manual_confirm
+    prompt: >-
+      Does the account now list an authenticator app or security key, and did
+      you successfully use it once?
+
+rollback:
+  - text: >-
+      Keep the SMS method registered until the new one is confirmed. Removing
+      both at once is how people lock themselves out.
+
+common_failures:
+  - symptom: The authenticator app is on the only phone, with no backup.
+    fix: >-
+      Make sure recovery codes are already saved before you rely on it, or add
+      a second device.
+  - symptom: Only SMS is offered by the provider.
+    fix: >-
+      Keep SMS; it still beats nothing. Note the provider as a limitation
+      rather than a personal failure.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

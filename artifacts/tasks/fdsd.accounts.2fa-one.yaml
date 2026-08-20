@@ -1,0 +1,80 @@
+id: fdsd.accounts.2fa-one
+version: 0.1.0
+stage: { number: 3, name: Your accounts }
+title: Turn on two-factor for one account from your list
+why: |
+  One account at a time is how this actually gets done. Repeating this action
+  is expected: it stays on your map until the list is finished.
+risk_reduced:
+  - account-takeover
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.accounts.list-important
+scope:
+  platforms: [web]
+
+priority:
+  score: 86
+  rationale: >-
+    Highest-value repeatable action on the map. Each pass protects one more of
+    the accounts you said you could least afford to lose.
+
+assessment:
+  - description: Every account on the list has two-factor enabled
+    method: manual_confirm
+    prompt: >-
+      Looking at your list, does every account on it already have two-factor
+      authentication turned on?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: confident
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: >-
+      Take the top account from your list that does not yet have two-factor
+      turned on.
+  - text: >-
+      Open its security settings and turn two-factor on. Save any recovery
+      codes into your password manager as you go.
+  - text: >-
+      Tick that account off your list. If others remain, this action will come
+      back around next time.
+
+verify:
+  - description: The chosen account now requires a second factor
+    method: manual_confirm
+    prompt: >-
+      Does that account's security page now show two-factor as on, with its
+      recovery codes saved in your password manager?
+
+rollback:
+  - text: >-
+      If you are locked out, use the recovery codes you saved. This is why the
+      codes step is part of the same five minutes.
+
+common_failures:
+  - symptom: The account offers no two-factor option at all.
+    fix: >-
+      Note it on your list as unprotectable and move to the next one. A unique
+      password becomes more important for that account.
+  - symptom: Trying to do all five in one sitting.
+    fix: >-
+      Do one. The action is designed to recur, and five rushed attempts is how
+      recovery codes get skipped.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

@@ -1,0 +1,36 @@
+# Example volunteer coverage. Illustrative only; no real people.
+# A narrower volunteer: fewer nodes, deeper expertise.
+schema_version: 0.1.0
+volunteer: dana-k
+display_name: Dana K.
+contact_via: community-forum
+relationship_scope: community
+languages: [en, de]
+availability: "Two slots per week"
+
+covers:
+  - node: fdsd.email.2fa-enable
+    confidence: high
+    how: [call, in_person]
+  - node: fdsd.email.2fa-strong-factor
+    confidence: high
+    how: [call, in_person]
+    note: Has set up hardware keys on Google, Microsoft and Apple accounts.
+  - node: fdsd.email.2fa-test
+    confidence: high
+    how: [async_message, call]
+  - node: fdsd.email.recovery-codes
+    confidence: high
+    how: [call]
+
+declines:
+  - node: fdsd.updates.install-pending
+    reason: >-
+      Unwilling to advise on update backlogs for unseen machines; too many
+      device-specific ways it can go wrong without the device in front of you.
+
+commitments:
+  - I will never ask for your password or a code sent to you.
+  - I will never ask for remote access to your device.
+  - I will tell you when I do not know something.
+  - You can stop at any point without explaining why.

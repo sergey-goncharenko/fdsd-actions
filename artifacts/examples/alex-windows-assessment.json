@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1.0",
+  "timestamp": "2026-08-19T18:00:00+00:00",
+  "platform": "windows",
+  "persona": {
+    "name": "Alex",
+    "context": "Time-poor non-expert with a Windows laptop who just wants to do something quickly"
+  },
+  "tasks": [
+    {
+      "task": "fdsd.pm.choose",
+      "task_version": "0.1.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "complete",
+      "checks": [
+        {
+          "description": "A password manager has been chosen",
+          "method": "manual_confirm",
+          "automatic": false,
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.pm.install",
+      "task_version": "0.1.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "needed",
+      "checks": [
+        {
+          "description": "The password manager is installed on the main device",
+          "method": "manual_confirm",
+          "automatic": false,
+          "result": "fail"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.updates.automatic",
+      "task_version": "0.1.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "complete",
+      "checks": [
+        {
+          "description": "Windows is set to install updates automatically",
+          "method": "script",
+          "automatic": true,
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.updates.install-pending",
+      "task_version": "0.1.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "needed",
+      "checks": [
+        {
+          "description": "No updates are sitting pending or waiting for a restart",
+          "method": "manual_confirm",
+          "automatic": false,
+          "result": "fail"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.firewall.enabled",
+      "task_version": "0.2.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "complete",
+      "checks": [
+        {
+          "description": "Every Windows Firewall profile is enabled",
+          "method": "script",
+          "automatic": true,
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.screen-lock.enabled",
+      "task_version": "0.2.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "unknown",
+      "checks": [
+        {
+          "description": "Windows requires sign-in after sleep",
+          "method": "manual_confirm",
+          "automatic": false,
+          "result": "unknown"
+        }
+      ]
+    },
+    {
+      "task": "fdsd.email.identify-primary",
+      "task_version": "0.1.0",
+      "timestamp": "2026-08-19T18:00:00+00:00",
+      "status": "needed",
+      "checks": [
+        {
+          "description": "The primary recovery email is identified",
+          "method": "manual_confirm",
+          "automatic": false,
+          "result": "fail"
+        }
+      ]
+    }
+  ]
+}

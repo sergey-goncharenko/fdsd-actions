@@ -1,0 +1,75 @@
+id: fdsd.pm.first-login
+version: 0.1.0
+stage: { number: 1, name: Foundations }
+title: Save one login and prove it works
+why: |
+  Storing a single low-risk login proves the whole workflow before you depend
+  on it. Migrating everything is a later, larger job that this action unblocks.
+risk_reduced: [password-reuse]
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.pm.install
+scope:
+  platforms: [windows, macos, ios, android, web]
+
+priority:
+  score: 94
+  rationale: >-
+    Until one login is proven to work, the manager is not yet a place you can
+    trust with recovery codes.
+
+assessment:
+  - description: At least one login is deliberately saved and usable
+    method: manual_confirm
+    prompt: >-
+      Can you open the password manager now and find at least one login you
+      deliberately saved?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: true
+recheck_after_days: 180
+
+steps:
+  - text: >-
+      Pick a low-risk account, not your bank or main email. A shopping or news
+      site is ideal for a first attempt.
+  - text: Save that login in the manager.
+  - text: >-
+      Sign out of the site, then sign back in using the manager. This is the
+      part that proves it works.
+
+verify:
+  - description: The saved login fills correctly after signing out
+    method: manual_confirm
+    prompt: Did the manager fill the saved login when you signed back in?
+
+rollback:
+  - text: >-
+      Keep the original password until the saved login is confirmed working.
+      Nothing is lost if the manager entry is wrong.
+
+common_failures:
+  - symptom: The browser's own manager saved it instead.
+    fix: >-
+      Choose one manager as the default and turn the other's save prompts off.
+      Two competing managers create duplicates and confusion.
+  - symptom: The saved entry does not fill on the site.
+    fix: >-
+      Open the entry and check the website address recorded on it. Copying the
+      username and password manually once is a fine fallback.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

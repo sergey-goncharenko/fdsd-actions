@@ -1,0 +1,6 @@
+# Local results: your own security posture. Never commit these.
+state/
+
+__pycache__/
+*.pyc
+.venv/

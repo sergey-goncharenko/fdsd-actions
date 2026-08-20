@@ -1,0 +1,64 @@
+id: fdsd.email.identify-primary
+version: 0.1.0
+stage: { number: 2, name: Your keys }
+title: Work out which email address is your master key
+why: |
+  One email address is usually the recovery route for everything else you own
+  online. Knowing which one it is decides where your effort should go next.
+risk_reduced:
+  - account-takeover
+effort:
+  attention_minutes: 4
+  difficulty: easy
+scope:
+  platforms: [web]
+
+priority:
+  score: 90
+  rationale: >-
+    Cheap, requires nothing, and aims every later account action at the right
+    target instead of a random one.
+
+assessment:
+  - description: The primary recovery email is identified
+    method: manual_confirm
+    prompt: >-
+      Can you name the email address that your bank and most password reset
+      messages go to?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 365
+
+steps:
+  - text: >-
+      Think about where password reset emails arrive from your bank, your main
+      shopping account, and your phone or computer account.
+  - text: >-
+      If several addresses are involved, choose the one used by whatever you
+      would least like to lose.
+
+verify:
+  - description: A single primary email is chosen
+    method: manual_confirm
+    prompt: Have you settled on one address to protect first?
+
+common_failures:
+  - symptom: An old address is still the recovery contact for important accounts.
+    fix: >-
+      Protect it anyway for now. Moving accounts to a newer address is a
+      separate, larger job.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

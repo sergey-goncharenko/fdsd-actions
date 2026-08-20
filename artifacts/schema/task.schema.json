@@ -1,0 +1,246 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://fdsd500.example/schema/task.schema.json",
+  "title": "FDSD Atomic Security Action",
+  "description": "Draft v0.3. One atomic action: at most 5 minutes of a person's attention, positioned on a maturity graph.",
+  "type": "object",
+  "required": ["id", "version", "stage", "title", "why", "effort", "priority", "assessment", "steps", "verify"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "description": "Stable namespaced identifier, e.g. fdsd.pm.install"
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "stage": {
+      "type": "object",
+      "required": ["number", "name"],
+      "additionalProperties": false,
+      "description": "Position on the maturity map. Stages are bands, not a score.",
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "name": { "type": "string" }
+      }
+    },
+    "title": { "type": "string", "minLength": 5 },
+    "why": { "type": "string", "description": "Plain-language motivation" },
+    "risk_reduced": { "type": "array", "items": { "type": "string" } },
+    "effort": {
+      "type": "object",
+      "required": ["attention_minutes", "difficulty"],
+      "additionalProperties": false,
+      "properties": {
+        "attention_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Minutes of the person's actual attention. Hard cap of 5 by design."
+        },
+        "elapsed_note": {
+          "type": "string",
+          "description": "Set when the machine keeps working after the person is done (encryption, downloads, restarts)."
+        },
+        "difficulty": { "enum": ["easy", "moderate", "involved"] }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Incoming edges on the maturity graph."
+    },
+    "branch_when": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional condition deciding whether this branch of the map applies at all.",
+      "required": ["question", "applies_if"],
+      "properties": {
+        "question": { "type": "string" },
+        "applies_if": { "enum": ["yes", "no"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "items": { "enum": ["windows", "macos", "linux", "ios", "android", "web", "router", "offline"] }
+        },
+        "providers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "priority": {
+      "type": "object",
+      "required": ["score", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "score": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "rationale": { "type": "string" }
+      }
+    },
+    "assessment": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Read-only checks used to decide whether this action still needs doing.",
+      "items": { "$ref": "#/definitions/check" }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["manual", "guided_ai", "automated"] }
+        }
+      }
+    },
+    "assist": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a volunteer needs in order to help someone else with this node.",
+      "properties": {
+        "skill": { "enum": ["none", "basic", "confident", "expert"] },
+        "over_the_phone": {
+          "type": "boolean",
+          "description": "Can be talked through without touching the other person's device."
+        },
+        "sensitive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Helper could see secrets or account contents. Raises the trust bar."
+        }
+      }
+    },
+    "recheck_after_days": { "type": "integer", "minimum": 1 },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string" },
+          "applies_to": { "$ref": "#/definitions/applies_to" },
+          "automation": {
+            "type": "object",
+            "required": ["kind"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["open_url", "shell", "powershell", "browser_flow", "none"] },
+              "value": { "type": "string" },
+              "destructive": { "type": "boolean", "default": false },
+              "requires_admin": { "type": "boolean", "default": false },
+              "applies_to": { "$ref": "#/definitions/applies_to" }
+            }
+          }
+        }
+      }
+    },
+    "verify": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Mandatory. How the person knows this action actually succeeded.",
+      "items": { "$ref": "#/definitions/check" }
+    },
+    "rollback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "additionalProperties": false,
+        "properties": { "text": { "type": "string" } }
+      }
+    },
+    "common_failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symptom", "fix"],
+        "additionalProperties": false,
+        "properties": {
+          "symptom": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["attestation", "screenshot", "none"] },
+        "retain": { "enum": ["local_only", "shareable"] }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ask": {
+          "type": "array",
+          "items": {
+            "enum": ["difficulty", "time_taken_minutes", "motivation", "confidence_correct", "would_change", "helpful_resources"]
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attribution": { "type": "string" },
+        "book_tip_refs": { "type": "array", "items": { "type": "string" } },
+        "url": { "type": "string" }
+      }
+    },
+    "license": { "type": "string" }
+  },
+  "definitions": {
+    "check": {
+      "type": "object",
+      "required": ["description", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string" },
+        "method": { "enum": ["manual_confirm", "agent_check", "script"] },
+        "prompt": { "type": "string", "description": "Exact yes/no question for manual_confirm" },
+        "check": { "type": "string", "description": "Command or agent instruction" },
+        "requires_admin": { "type": "boolean", "default": false },
+        "safe_to_autorun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reviewed as read-only and eligible for bulk assessment consent."
+        },
+        "result": {
+          "type": "object",
+          "description": "Machine-comparable expected result (mSCP-style). Exactly one key.",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "integer": { "type": "integer" },
+            "string": { "type": "string" },
+            "boolean": { "type": "boolean" },
+            "not_string": { "type": "string" }
+          }
+        },
+        "expect": {
+          "type": "string",
+          "description": "Prose expectation. Use only when 'result' cannot express it."
+        },
+        "applies_to": { "$ref": "#/definitions/applies_to" }
+      }
+    },
+    "applies_to": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": { "type": "string" },
+        "provider": { "type": "string" }
+      }
+    }
+  }
+}

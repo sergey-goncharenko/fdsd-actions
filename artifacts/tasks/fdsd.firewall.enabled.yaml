@@ -1,0 +1,84 @@
+id: fdsd.firewall.enabled
+version: 0.2.0
+stage: { number: 1, name: Foundations }
+title: Make sure the built-in firewall is on
+why: |
+  The firewall blocks unexpected incoming connections. It is built in, free,
+  and should normally stay on.
+risk_reduced:
+  - unwanted-network-access
+  - lateral-movement
+effort:
+  attention_minutes: 3
+  difficulty: easy
+scope:
+  platforms: [windows]
+
+priority:
+  score: 82
+  rationale: >-
+    A fast, high-confidence check. If it is already on, you are done in under a
+    minute and lose nothing.
+
+assessment:
+  - description: Every Windows Firewall profile is enabled
+    method: script
+    check: >-
+      @(Get-NetFirewallProfile -Profile Domain,Public,Private | Where-Object { -not $_.Enabled }).Count
+    result: { integer: 0 }
+    requires_admin: false
+    safe_to_autorun: true
+
+execution:
+  modes: [manual, guided_ai, automated]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 30
+
+steps:
+  - text: Open Windows Security, then Firewall & network protection.
+    automation:
+      kind: powershell
+      value: Start-Process windowsdefender://network
+      destructive: false
+      requires_admin: false
+  - text: Turn on Microsoft Defender Firewall for any profile shown as off.
+    automation:
+      kind: powershell
+      value: Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
+      destructive: false
+      requires_admin: true
+
+verify:
+  - description: Every Windows Firewall profile is enabled
+    method: script
+    check: >-
+      @(Get-NetFirewallProfile -Profile Domain,Public,Private | Where-Object { -not $_.Enabled }).Count
+    result: { integer: 0 }
+    requires_admin: false
+    safe_to_autorun: true
+
+rollback:
+  - text: >-
+      If a legitimate app stops receiving connections, add an exception for that
+      app rather than turning the whole firewall off.
+
+common_failures:
+  - symptom: The setting says it is managed by your organization.
+    fix: Contact whoever manages the device.
+  - symptom: A third-party security suite controls the firewall.
+    fix: >-
+      Use that suite's status screen instead. Do not run two firewalls without
+      help.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

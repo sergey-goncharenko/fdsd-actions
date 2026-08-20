@@ -1,0 +1,85 @@
+id: fdsd.updates.install-pending
+version: 0.1.0
+stage: { number: 1, name: Foundations }
+title: Start any updates that are already waiting
+why: |
+  An update that is downloaded but not applied protects nothing. Automatic
+  updates handle the future; this clears the backlog you already have.
+risk_reduced:
+  - known-vulnerability-exploitation
+effort:
+  attention_minutes: 5
+  elapsed_note: >-
+    Your part takes about five minutes. The computer may then keep installing
+    and restarting for much longer. Start it and walk away.
+  difficulty: easy
+prerequisites:
+  - fdsd.updates.automatic
+scope:
+  platforms: [windows, macos]
+
+priority:
+  score: 88
+  rationale: >-
+    Turning automatic updates on does not retroactively install what is already
+    pending. This closes the existing gap.
+
+assessment:
+  - description: No updates are sitting pending or waiting for a restart
+    method: manual_confirm
+    prompt: >-
+      Does the update screen currently say you are up to date, with nothing
+      waiting to install or restart?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 30
+
+steps:
+  - text: Open your system update settings and choose to check for updates.
+    applies_to: { platform: windows }
+    automation:
+      kind: powershell
+      value: Start-Process ms-settings:windowsupdate
+      destructive: false
+      requires_admin: false
+      applies_to: { platform: windows }
+  - text: Open System Settings, then General, then Software Update.
+    applies_to: { platform: macos }
+  - text: >-
+      Start whatever is pending, then leave the computer to finish. Restart when
+      it asks. Your attention is no longer needed once it is running.
+
+verify:
+  - description: The update screen reports nothing pending
+    method: manual_confirm
+    prompt: >-
+      After the machine finished and restarted, does the update screen say you
+      are up to date?
+
+rollback:
+  - text: >-
+      If an update causes a problem, most systems can uninstall a recent update
+      or roll back from recovery. Note which update it was before doing so.
+
+common_failures:
+  - symptom: Updates download but never finish installing.
+    fix: Usually a deferred restart or low disk space. Free up space and restart.
+  - symptom: The restart is repeatedly postponed.
+    fix: >-
+      Schedule it for a specific time you will not be working, so the deferral
+      does not become permanent.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

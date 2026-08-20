@@ -1,0 +1,68 @@
+id: fdsd.accounts.list-important
+version: 0.1.0
+stage: { number: 3, name: Your accounts }
+title: Write down the five accounts you would hate to lose
+why: |
+  You cannot protect everything at once, and trying to is why people protect
+  nothing. Naming a short list turns an endless job into five small ones.
+risk_reduced:
+  - unfocused-effort
+effort:
+  attention_minutes: 5
+  difficulty: easy
+prerequisites:
+  - fdsd.email.2fa-enable
+  - fdsd.pm.first-login
+scope:
+  platforms: [offline]
+
+priority:
+  score: 88
+  rationale: >-
+    Decides where all the remaining account work goes. Doing it first stops you
+    protecting a shopping account while your bank waits.
+
+assessment:
+  - description: A short list of the most important accounts exists
+    method: manual_confirm
+    prompt: >-
+      Do you have a written list of the five accounts you would least like to
+      lose?
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: none
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 365
+
+steps:
+  - text: >-
+      Think about money, identity and access: your bank, anything holding your
+      card details, your phone or computer account, and anything you would be
+      unable to prove was yours.
+  - text: >-
+      Write down five. Not twenty. Keep the list in your password manager as a
+      note.
+
+verify:
+  - description: The list exists and has at most five entries
+    method: manual_confirm
+    prompt: Can you open that list now, and does it name five accounts or fewer?
+
+common_failures:
+  - symptom: The list keeps growing past five.
+    fix: >-
+      Five is deliberate. Anything beyond it is stage 3 work for another day,
+      and a long list is how this stalls.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD

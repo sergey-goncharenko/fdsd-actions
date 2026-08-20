@@ -1,0 +1,91 @@
+id: fdsd.screen-lock.enabled
+version: 0.2.0
+stage: { number: 1, name: Foundations }
+title: Require a sign-in when the computer wakes
+why: |
+  A screen lock protects the files and signed-in accounts on a computer that is
+  lost, stolen, or simply left unattended.
+risk_reduced:
+  - unattended-device-access
+effort:
+  attention_minutes: 4
+  difficulty: easy
+scope:
+  platforms: [windows, macos]
+
+priority:
+  score: 78
+  rationale: >-
+    Protects an already-unlocked device. Valuable, but after the account and
+    update foundations.
+
+assessment:
+  - description: Windows requires sign-in after sleep
+    method: manual_confirm
+    applies_to: { platform: windows }
+    prompt: >-
+      In Settings > Accounts > Sign-in options, is "Require sign-in" set to
+      require a sign-in when the computer wakes?
+  - description: macOS requires a password immediately after the screen saver begins
+    method: script
+    applies_to: { platform: macos }
+    check: >-
+      ask=$(/usr/bin/defaults -currentHost read com.apple.screensaver askForPassword); delay=$(/usr/bin/defaults -currentHost read com.apple.screensaver askForPasswordDelay); if [[ "$ask" == "1" && "$delay" == "0" ]]; then echo 1; else echo 0; fi
+    result: { integer: 1 }
+    requires_admin: false
+    safe_to_autorun: true
+
+execution:
+  modes: [manual, guided_ai]
+assist:
+  skill: basic
+  over_the_phone: true
+  sensitive: false
+recheck_after_days: 90
+
+steps:
+  - text: Open Settings, Accounts, then Sign-in options.
+    applies_to: { platform: windows }
+    automation:
+      kind: powershell
+      value: Start-Process ms-settings:signinoptions
+      destructive: false
+      requires_admin: false
+      applies_to: { platform: windows }
+  - text: >-
+      Set the computer to require a sign-in when it wakes, with the shortest
+      delay you can live with.
+    applies_to: { platform: windows }
+  - text: Open System Settings, then Lock Screen.
+    applies_to: { platform: macos }
+  - text: Require a password immediately after the screen saver begins.
+    applies_to: { platform: macos }
+  - text: >-
+      Without choosing Lock, let the computer sleep, then wake it and confirm
+      your sign-in is required.
+
+verify:
+  - description: The computer asks you to sign in after sleep
+    method: manual_confirm
+    prompt: >-
+      Without manually locking first, did the computer require your normal
+      sign-in after it slept and woke?
+
+rollback:
+  - text: >-
+      If the delay is disruptive, lengthen the delay rather than turning
+      sign-in on wake off entirely.
+
+common_failures:
+  - symptom: The setting is unavailable or managed.
+    fix: Contact whoever manages the device.
+
+evidence:
+  kind: attestation
+  retain: local_only
+feedback:
+  ask: [difficulty, time_taken_minutes, confidence_correct, would_change]
+source:
+  attribution: Firewalls Don't Stop Dragons (campaign context)
+  url: https://fdsd500.com/
+license: TBD
